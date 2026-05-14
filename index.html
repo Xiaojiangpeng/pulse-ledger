@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseLedger Setup</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Finance setup workspace</p>
+          <h1>Initialize every account in one secure intake page.</h1>
+          <p class="hero-copy">
+            Enter your bank accounts, cards, renewal dates, balances, and reminder
+            settings in one place. The page saves locally in your browser and
+            immediately turns the data into alerts and due-date tracking.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="save-all" class="button button-primary">Save all entries</button>
+          <button id="seed-demo" class="button button-secondary">Load demo data</button>
+          <button id="enable-notifications" class="button button-secondary">
+            Enable browser alerts
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-wide">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Initialization</p>
+              <h2>Profile and reminder defaults</h2>
+            </div>
+            <span id="setup-status" class="badge neutral">Draft</span>
+          </div>
+
+          <form id="profile-form" class="entry-grid">
+            <label>
+              Owner name
+              <input id="profile-owner" name="ownerName" type="text" placeholder="Your name" required />
+            </label>
+            <label>
+              Base currency
+              <select id="profile-currency" name="currency">
+                <option value="USD">USD</option>
+                <option value="CAD">CAD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </label>
+            <label>
+              Reminder lead time (days)
+              <input id="profile-reminder-days" name="reminderDays" type="number" min="1" max="60" value="7" required />
+            </label>
+            <label>
+              Alert email or note
+              <input id="profile-contact" name="contactPoint" type="text" placeholder="email, phone, or note" />
+            </label>
+          </form>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Bank Accounts</p>
+              <h2>Enter all deposit or investment accounts</h2>
+            </div>
+            <button id="add-account-row" class="button button-secondary" type="button">
+              Add account row
+            </button>
+          </div>
+          <p class="section-note">
+            Required fields: institution, account name, type, current balance, and minimum safe balance.
+          </p>
+          <div id="accounts-editor" class="editor-list"></div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Credit Cards</p>
+              <h2>Enter payment dates and card reminders</h2>
+            </div>
+            <button id="add-card-row" class="button button-secondary" type="button">
+              Add card row
+            </button>
+          </div>
+          <p class="section-note">
+            Required fields: bank, card name, outstanding balance, due date, and whether auto-pay is enabled.
+          </p>
+          <div id="cards-editor" class="editor-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Overview</p>
+              <h2>Snapshot after setup</h2>
+            </div>
+            <span id="health-badge" class="badge neutral">Loading</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <p class="stat-label">Accounts entered</p>
+              <p id="account-count" class="stat-value">0</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Cards entered</p>
+              <p id="card-count" class="stat-value">0</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Total balance</p>
+              <p id="total-balance" class="stat-value">$0</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Upcoming alerts</p>
+              <p id="deadline-count" class="stat-value">0</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Alerts</p>
+              <h2>What needs attention</h2>
+            </div>
+          </div>
+          <div id="alert-list" class="stack-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Saved data</p>
+              <h2>Stored account records</h2>
+            </div>
+          </div>
+          <div id="saved-summary" class="stack-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
